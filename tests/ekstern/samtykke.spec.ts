@@ -270,7 +270,7 @@ test.describe('Avbrutt forespørsel', () => {
                 svar: lagSvar(true),
                 samtykkeStatus: 'SAMTYKKE_GITT',
             }),
-            statustekst: /Du har sagt ja til/,
+            statustekst: /Du har sagt ja til.*Samtykke gitt 2\. januar 2024\./,
             knapp: 'Trekk samtykke',
         },
         {
@@ -416,7 +416,7 @@ test.describe('Samtykkedialoger', () => {
             knapp: 'Trekk samtykke',
             tittel: 'Vil du trekke samtykket?',
             beskrivelse:
-                'Du trekker samtykket til at Nav kan dele CV-en din med arbeidsgiveren for denne stillingen.',
+                'Du trekker samtykket til at Nav kan dele CV-en din med arbeidsgiveren for denne stillingen. CV-en din vil ikke lenger kunne vises hos arbeidsgiver.',
             bekreftelse: 'Bekreft tilbaketrekking',
             svar: lagSvar(true),
         },

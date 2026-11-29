@@ -1,16 +1,22 @@
 import type { Samtykkevisning } from '../../_felles/types/Samtykkesvar.ts';
 
-export const samtykketekst = (status: Samtykkevisning): string => {
+export const samtykketekst = (
+    status: Samtykkevisning,
+    samtykkeGitt: string | undefined
+): string => {
     switch (status) {
         case 'TRUKKET':
-            return 'Du har trukket samtykket til at Nav kan dele CV-en din med arbeidsgiveren som har lyst ut denne stillingen.';
+            return 'Du har trukket samtykket til at Nav kan dele CV-en din med arbeidsgiveren for denne stillingen. CV-en er ikke tilgjengelig for arbeidsgiver.';
         case 'SAMTYKKET':
-            return 'Du har sagt ja til at Nav kan dele CV-en din med arbeidsgiveren som har lyst ut denne stillingen. Du kan når som helst trekke samtykket ditt og stoppe delingen av CV-en din med arbeidsgiveren.';
+            return (
+                'Du har sagt ja til at Nav kan dele CV-en din med denne arbeidsgiveren. Du kan når som helst trekke samtykket ditt og stoppe delingen av CV-en din med arbeidsgiveren. CV vises ikke hos arbeidsgiver lenger enn 4 måneder etter gitt samtykke.' +
+                (samtykkeGitt ? ` Samtykke gitt ${samtykkeGitt}.` : '')
+            );
         case 'SVART_NEI':
-            return 'Du har sagt nei til at Nav kan dele CV-en din med arbeidsgiveren som har lyst ut denne stillingen. Ønsker du at Nav skal dele CV-en din med arbeidsgiveren, kan du kontakte veilederen din i dialogen i aktivitetsplanen.';
+            return 'Du har sagt nei til at Nav kan dele CV-en din med arbeidsgiveren for denne stillingen. Har du ombestemt deg og ønsker at Nav skal dele CV-en din med arbeidsgiveren, kan du kontakte veilederen din i dialogen i aktivitetsplanen.';
         case 'UBESVART':
             return (
-                'Du har fått en forespørsel fra Nav om å dele CV-en din med arbeidsgiveren som har lyst ut denne stillingen. Hvis du samtykker til at CV-en din kan deles, så ' +
+                'Du har fått en forespørsel fra Nav om å dele CV-en din med denne arbeidsgiveren. Hvis du samtykker til at CV-en din kan deles, så ' +
                 'kan du når som helst trekke samtykket ditt.'
             );
         case 'SVARFRIST_UTLØPT':
@@ -40,8 +46,7 @@ export const headingtekst = (status: Samtykkevisning): string => {
     }
 };
 
-export const ubesvartSpørsmål =
-    'Ønsker du at Nav kan dele CV-en din med denne arbeidsgiveren for denne stillingen?';
+export const ubesvartSpørsmål = 'Ønsker du at Nav kan dele CV-en din for denne stillingen?';
 
 export const hentFeiltekst = 'Vi kunne ikke hente samtykkestatusen din. Prøv igjen.';
 
@@ -64,7 +69,7 @@ export const bekreftSamtykkeTekster = {
         knappetekst: 'Trekk samtykke',
         tittel: 'Vil du trekke samtykket?',
         beskrivelse:
-            'Du trekker samtykket til at Nav kan dele CV-en din med arbeidsgiveren for denne stillingen.',
+            'Du trekker samtykket til at Nav kan dele CV-en din med arbeidsgiveren for denne stillingen. CV-en din vil ikke lenger kunne vises hos arbeidsgiver.',
         bekreftTekst: 'Bekreft tilbaketrekking',
     },
 };

@@ -34,3 +34,13 @@ export const tilDato = (dateString: string | Date | undefined | null): Date | nu
 
     return null;
 };
+
+const langDatoFormat = new Intl.DateTimeFormat('nb-NO', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Europe/Oslo',
+});
+
+// Gir f.eks. «29. november 2026». Fast tidssone gir lik dato på server og klient.
+export const formaterLangDato = (dato: Date): string => langDatoFormat.format(dato);
