@@ -14,7 +14,6 @@ interface Props {
     stilling: Stilling;
     innlogget: boolean;
     personvernlenke: string;
-    visSamtykke: boolean;
     erVeileder: boolean;
 }
 
@@ -30,7 +29,6 @@ const VisStilling: FunctionComponent<Props> = ({
     stilling,
     innlogget,
     personvernlenke,
-    visSamtykke,
     erVeileder,
 }) => {
     const stillingDTO = konverterStilling(stilling);
@@ -66,13 +64,12 @@ const VisStilling: FunctionComponent<Props> = ({
                     data={stillingDTO}
                     søknadSlot={
                         // Uten søknadSlot får innholdet full bredde i stedet for en tom sidekolonne.
-                        erDirektemeldt || (visSamtykke && innlogget) ? (
+                        erDirektemeldt || innlogget ? (
                             <SamtykkeCvDeling
                                 key={stilling.uuid}
                                 stillingsId={stilling.uuid}
                                 innlogget={innlogget}
                                 personvernlenke={personvernlenke}
-                                visSamtykke={visSamtykke}
                                 erVeileder={erVeileder}
                                 visSpørsmålsboks={!erVeileder && erDirektemeldt}
                             />

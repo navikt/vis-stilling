@@ -97,8 +97,6 @@ test('intern ramme viser custom element uten å laste ekstern dekoratør', async
 });
 
 test('intern samtykke hentes og endres med syntetisk fixture', async ({ page }) => {
-    test.skip(erProd, 'Krever variant uten prod-gating');
-
     const stillingsId = 'samtykke-runtime-intern';
     const forventetSti = `/arbeid/stilling/api/deling-av-cv/foresporsler/kandidat/${stillingsId}`;
     const ident = 'syntetisk-person-a';
@@ -223,8 +221,6 @@ test('intern samtykke hentes og endres med syntetisk fixture', async ({ page }) 
 });
 
 test('veilederen bekrefter nei for valgt bruker og ser nei-status', async ({ page }) => {
-    test.skip(erProd, 'Krever variant uten prod-gating');
-
     const stillingsId = 'samtykke-nei-intern';
     const kandidatSti = `/arbeid/stilling/api/deling-av-cv/foresporsler/kandidat/${stillingsId}`;
     const ident = 'syntetisk-person-b';
@@ -275,8 +271,6 @@ test('veilederen bekrefter nei for valgt bruker og ser nei-status', async ({ pag
 test('intern samtykke venter på aktiv bruker og kaller ikke API uten valgt bruker', async ({
     page,
 }) => {
-    test.skip(erProd, 'Krever variant uten prod-gating');
-
     const stillingsId = 'samtykke-uten-aktiv-bruker';
     const forventetSti = `/arbeid/stilling/api/deling-av-cv/foresporsler/kandidat/${stillingsId}`;
     const førsteAktivBrukerKall = utsettelse<void>();
@@ -335,8 +329,6 @@ test('intern samtykke venter på aktiv bruker og kaller ikke API uten valgt bruk
 test('intern samtykke lukker dialog og holder brukerbytte isolert fra sene svar', async ({
     page,
 }) => {
-    test.skip(erProd, 'Krever variant uten prod-gating');
-
     const stillingsId = 'samtykke-brukerbytte-intern';
     const forventetSti = `/arbeid/stilling/api/deling-av-cv/foresporsler/kandidat/${stillingsId}`;
     const forsinketAktivBrukerKall = utsettelse<void>();
@@ -435,8 +427,6 @@ test('intern samtykke lukker dialog og holder brukerbytte isolert fra sene svar'
 });
 
 test('intern samtykke bruker identiteten fra fnr-changed før Modia-svaret', async ({ page }) => {
-    test.skip(erProd, 'Krever variant uten prod-gating');
-
     const stillingsId = 'samtykke-fnr-changed-detail-intern';
     const forventetSti = `/arbeid/stilling/api/deling-av-cv/foresporsler/kandidat/${stillingsId}`;
     const identA = 'syntetisk-person-a';

@@ -9,7 +9,7 @@ import VisStilling from './ui/VisStilling.tsx';
 import { sidetittel } from './utils/sidetittel';
 import { tolkStillingsId } from './utils/stillingsId';
 import { stillingInneholderPåkrevdeFelter, stillingenErPublisert } from './utils/stillingUtils';
-import { hentPersonvernlenke, ikkeErProd, skalMocke } from './utils/util.ts';
+import { hentPersonvernlenke, skalMocke } from './utils/util.ts';
 import { type Respons, Status, hentStilling } from './api/api';
 import { logEvent } from './logg/logEvent';
 
@@ -80,7 +80,6 @@ const StillingPage = async ({ params, erVeileder }: StillingssideProps) => {
                     stilling={respons.data}
                     innlogget={innlogget}
                     personvernlenke={hentPersonvernlenke()}
-                    visSamtykke={ikkeErProd()}
                     erVeileder={erVeileder}
                 />
             );

@@ -19,6 +19,5 @@ export const hentPersonvernlenke = (cluster = process.env.NAIS_CLUSTER_NAME): st
     return erVeileder ? PERSONVERN_VEILEDER_DEV : PERSONVERN_DEV;
 };
 
-// samtykke til deling av CV skal ikke vises i prod
 export const ikkeErProd = (cluster = process.env.NAIS_CLUSTER_NAME): boolean =>
     cluster !== 'prod-gcp';

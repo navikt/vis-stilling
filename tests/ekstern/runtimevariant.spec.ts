@@ -1,7 +1,5 @@
 import { expect, test, type Route } from '@playwright/test';
 
-const erProd = process.env.NAIS_CLUSTER_NAME === 'prod-gcp';
-
 type Samtykke = {
     stillingsId: string;
     deltTidspunkt: string;
@@ -45,8 +43,6 @@ const svarJson = (route: Route, data: unknown) =>
 const sti = (url: string) => new URL(url).pathname;
 
 test('ekstern samtykke bruker samtykker-endepunktet og ekstern tekst', async ({ page }) => {
-    test.skip(erProd, 'Krever variant uten prod-gating');
-
     const stillingsId = 'samtykke-runtime-ekstern';
     const forventetSti = `/arbeid/stilling/api/deling-av-cv/samtykker/${stillingsId}`;
     const kall: RegistrertKall[] = [];
