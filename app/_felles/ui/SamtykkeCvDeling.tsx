@@ -29,25 +29,6 @@ const KontaktVeileder = () => (
     </div>
 );
 
-const Spørsmålsboks = () => (
-    <Box
-        as="section"
-        aria-label="Spørsmål om stillingen"
-        padding="space-16"
-        background="accent-soft"
-        borderColor="info-subtle"
-        borderWidth="1"
-        borderRadius="8"
-    >
-        <VStack gap="space-12">
-            <Heading level="2" size="small">
-                Har du spørsmål om stillingen?
-            </Heading>
-            <KontaktVeileder />
-        </VStack>
-    </Box>
-);
-
 const Samtykkeboks = ({
     stillingsId,
     innlogget,
@@ -217,14 +198,9 @@ const SamtykkeCvDeling = ({
     stillingsId,
     innlogget,
     personvernlenke,
-    visSamtykke,
     visSpørsmålsboks,
     erVeileder,
-}: Props & { visSamtykke: boolean }) => {
-    if (!visSamtykke) {
-        return visSpørsmålsboks ? <Spørsmålsboks /> : null;
-    }
-
+}: Props) => {
     if (erVeileder && innlogget) {
         return (
             <SamtykkeForAktivBruker
