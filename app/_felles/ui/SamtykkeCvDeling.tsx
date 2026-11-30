@@ -3,6 +3,7 @@
 import { BodyLong, Box, Button, ErrorMessage, Heading, Link, VStack } from '@navikt/ds-react';
 
 import { lesSamtykkevisning } from '../types/Samtykkesvar.ts';
+import { formaterLangDato } from '../utils/dato.ts';
 import { useEndreSamtykke } from '../samtykke/useEndreSamtykke.ts';
 import { useHentSamtykke } from '../samtykke/useHentSamtykke.ts';
 import * as eksternTekster from '../../_ekstern/samtykke/tekster.ts';
@@ -70,6 +71,9 @@ const Samtykkeboks = ({
     } = useEndreSamtykke(stillingsId, erVeileder, ident);
     const tekster = erVeileder ? internTekster : eksternTekster;
     const status = lesSamtykkevisning(samtykke);
+    const samtykkeGitt = samtykke?.svar?.harSvartJa
+        ? formaterLangDato(samtykke.svar.svarTidspunkt)
+        : undefined;
     const venter = isMutating || isValidating;
     const harAktivForespørsel =
         innlogget &&
@@ -105,7 +109,7 @@ const Samtykkeboks = ({
                     ) : isLoading ? (
                         <BodyLong>Henter status...</BodyLong>
                     ) : hentFeil ? null : (
-                        <BodyLong>{tekster.samtykketekst(status)}</BodyLong>
+                        <BodyLong>{tekster.samtykketekst(status, samtykkeGitt)}</BodyLong>
                     )}
                     {innlogget && isMutating && <BodyLong>Lagrer endringen...</BodyLong>}
                 </div>

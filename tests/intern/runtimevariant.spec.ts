@@ -176,6 +176,7 @@ test('intern samtykke hentes og endres med syntetisk fixture', async ({ page }) 
             'Brukeren har sagt ja til at Nav kan dele CV-en med arbeidsgiveren for denne stillingen.'
         )
     ).toBeVisible();
+    await expect(region.getByText('Samtykke gitt 2. januar 2024.')).toBeVisible();
     await expect(
         region.getByRole('button', { name: 'Trekk samtykket for brukeren' })
     ).toBeVisible();

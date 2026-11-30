@@ -1,11 +1,17 @@
 import type { Samtykkevisning } from '../../_felles/types/Samtykkesvar.ts';
 
-export const samtykketekst = (status: Samtykkevisning): string => {
+export const samtykketekst = (
+    status: Samtykkevisning,
+    samtykkeGitt: string | undefined
+): string => {
     switch (status) {
         case 'TRUKKET':
             return 'Samtykket til at Nav kan dele CV-en med arbeidsgiveren for denne stillingen, er trukket.';
         case 'SAMTYKKET':
-            return 'Brukeren har sagt ja til at Nav kan dele CV-en med arbeidsgiveren for denne stillingen. Du kan trekke samtykket på vegne av brukeren.';
+            return (
+                'Brukeren har sagt ja til at Nav kan dele CV-en med arbeidsgiveren for denne stillingen. CV vises ikke hos arbeidsgiver lenger enn 4 måneder etter gitt samtykke. Du kan trekke samtykket på vegne av brukeren.' +
+                (samtykkeGitt ? ` Samtykke gitt ${samtykkeGitt}.` : '')
+            );
         case 'SVART_NEI':
             return 'Brukeren har sagt nei til at Nav kan dele CV-en med arbeidsgiveren for denne stillingen.';
         case 'UBESVART':
