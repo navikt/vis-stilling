@@ -23,6 +23,7 @@ updates:
       include: "scope"
     registries:
       - navikt-npm
+      - nais-npm
     groups:
       minor-og-patch:
         patterns:
@@ -70,4 +71,10 @@ registries:
   navikt-npm:
     type: npm-registry
     url: https://npm.pkg.github.com
+    scope: "@navikt"
+    token: ${{ secrets.READER_TOKEN }}
+  nais-npm:
+    type: npm-registry
+    url: https://npm.pkg.github.com
+    scope: "@nais"
     token: ${{ secrets.READER_TOKEN }}
