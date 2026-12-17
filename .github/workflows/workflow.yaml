@@ -13,7 +13,7 @@ jobs:
             playwright-command: pnpm run test
             playwright-github-report: true
             playwright-shards: 4
-            deploy-dev-branch: 'slaa_av_prod_toggle'
+            deploy-dev-branch: 'oppdater-vite-sikkerhet'
             dev-yaml-path: '.nais/ekstern/app.yaml'
             dev-vars-path: '.nais/ekstern/dev-gcp.json'
             deploy-dev2-branch: 'slaa_av_prod_toggle'
